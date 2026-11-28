@@ -1,6 +1,9 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.os.Bundle;

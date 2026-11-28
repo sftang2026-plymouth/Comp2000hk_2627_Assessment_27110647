@@ -1,7 +1,9 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -11,6 +13,25 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+
+import com.google.android.material.button.MaterialButton;
+import com.kizitonwose.calendar.core.CalendarDay;
+import com.kizitonwose.calendar.core.CalendarMonth;
+import com.kizitonwose.calendar.core.DayPosition;
+import com.kizitonwose.calendar.view.CalendarView;
+import com.kizitonwose.calendar.view.MonthDayBinder;
+import com.kizitonwose.calendar.view.MonthHeaderFooterBinder;
+import com.kizitonwose.calendar.view.ViewContainer;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.TextStyle;
+import java.time.temporal.WeekFields;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public class CalendarFragment extends Fragment {
 
@@ -20,17 +41,111 @@ public class CalendarFragment extends Fragment {
         return new CalendarFragment();
     }
 
+    private LocalDate selectedDate = null;
+    private List<CalendarViewModel.BookingDay> occupied = new ArrayList<>();
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_calendar, container, false);
+        View v = inflater.inflate(R.layout.fragment_calendar, container, false);
+
+        CalendarView calendarView = v.findViewById(R.id.cv_day);
+        calendarView.setDayBinder(new MonthDayBinder<DayViewContainer>() {
+            @NonNull
+            @Override
+            public DayViewContainer create(@NonNull View view) {
+                return new DayViewContainer(view);
+            }
+
+            @Override
+            public void bind(@NonNull DayViewContainer container, CalendarDay calendarDay) {
+                container.day = calendarDay;
+                TextView textView = container.calendarDayText;
+                textView.setText(String.valueOf(calendarDay.getDate().getDayOfMonth()));
+
+                if (calendarDay.getPosition() == DayPosition.MonthDate) {
+                    textView.setVisibility(View.VISIBLE);
+                    if (occupied.stream().anyMatch(bookingDay -> calendarDay.getDate().equals(bookingDay.date))) {
+                        textView.setTextColor(ContextCompat.getColor(container.getView().getContext(), R.color.orange));
+                    } else {
+                        textView.setTextColor(Util.getThemeColor(container.getView().getContext(), android.R.attr.textColorPrimary));
+                    }
+
+                } else {
+                    textView.setTextColor(Color.GRAY);
+                    textView.setBackgroundColor(Color.TRANSPARENT);
+                }
+            }
+        });
+        calendarView.setMonthHeaderBinder(new MonthHeaderFooterBinder<MonthHeaderContainer>() {
+            @NonNull
+            @Override
+            public MonthHeaderContainer create(@NonNull View view) {
+                return new MonthHeaderContainer(view);
+            }
+
+            @Override
+            public void bind(@NonNull MonthHeaderContainer container, CalendarMonth calendarMonth) {
+                String monthName = calendarMonth.getYearMonth().getMonth()
+                        .getDisplayName(TextStyle.FULL, Locale.getDefault());
+                int year = calendarMonth.getYearMonth().getYear();
+                container.textView.setText(monthName + " " + year);
+            }
+        });
+
+        YearMonth currentMonth = YearMonth.now();
+        YearMonth startMonth = YearMonth.now();
+        YearMonth endMonth = currentMonth.plusMonths(3);
+        DayOfWeek firstDayOfWeek = WeekFields.of(Locale.getDefault()).getFirstDayOfWeek();
+
+        calendarView.setup(startMonth, endMonth, firstDayOfWeek);
+        calendarView.scrollToMonth(currentMonth);
+
+        return v;
     }
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+
+        CalendarView calendarView = getView().findViewById(R.id.cv_day);
+
         mViewModel = new ViewModelProvider(this).get(CalendarViewModel.class);
-        // TODO: Use the ViewModel
+        mViewModel.getBookingDay().observe(getViewLifecycleOwner(), data -> {
+            occupied = data;
+            calendarView.notifyCalendarChanged();
+        });
     }
 
+    public class DayViewContainer extends ViewContainer {
+        public final MaterialButton calendarDayText;
+        public CalendarDay day;
+
+        public DayViewContainer(@NonNull View view) {
+            super(view);
+            calendarDayText = view.findViewById(R.id.tv_calendar_day);
+
+            view.setOnClickListener(v -> {
+                if (day.getPosition() == DayPosition.MonthDate) {
+                    LocalDate oldDate = selectedDate;
+                    selectedDate = day.getDate();
+
+                    CalendarView calendarView = getView().findViewById(R.id.cv_day);
+                    calendarView.notifyDateChanged(selectedDate);
+                    if (oldDate != null) {
+                        calendarView.notifyDateChanged(oldDate);
+                    }
+                }
+            });
+        }
+    }
+
+    public class MonthHeaderContainer extends ViewContainer {
+        public final TextView textView;
+
+        public MonthHeaderContainer(@NonNull View view) {
+            super(view);
+            textView = view.findViewById(R.id.tv_month_header);
+        }
+    }
 }
