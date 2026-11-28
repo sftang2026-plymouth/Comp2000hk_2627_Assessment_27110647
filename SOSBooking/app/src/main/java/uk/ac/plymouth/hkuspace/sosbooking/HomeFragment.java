@@ -1,9 +1,13 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.ViewKt;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.os.Bundle;
@@ -37,6 +41,7 @@ public class HomeFragment extends Fragment {
         super.onCreate(savedInstanceState);
 
         Toolbar toolbar = getActivity().findViewById(R.id.toolbar);
+        ViewKt.setVisible(toolbar, false);
         NavHostFragment navHostFragment = (NavHostFragment) getActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
         NavController navController = navHostFragment.getNavController();
 
@@ -65,11 +70,25 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        NavHostFragment navHostFragment = (NavHostFragment) getChildFragmentManager().findFragmentById(R.id.nav_host_home_fragment);
+//        NavHostFragment navHostFragment = (NavHostFragment) getChildFragmentManager().findFragmentById(R.id.nav_host_home_fragment);
         BottomNavigationView bottomView = view.findViewById(R.id.bottom_navigation);
-        NavController navController = navHostFragment.getNavController();
+//        NavController navController = navHostFragment.getNavController();
 
-        NavigationUI.setupWithNavController(bottomView, navController);
+
+//        AppCompatActivity activity = (AppCompatActivity) getActivity();
+//        FragmentManager childFragmentManagerc = getChildFragmentManager();
+//        childFragmentManager.addOnBackStackChangedListener(() -> {
+//            activity.getSupportActionBar().setDisplayHomeAsUpEnabled(childFragmentManager.getBackStackEntryCount() > 0);
+//        });
+
+//        Toolbar toolbar = getActivity().findViewById(R.id.toolbar);
+//        NavigationUI.setupWithNavController(toolbar, navController);
+//        NavigationUI.setupWithNavController(bottomView, navController);
+
+//        getChildFragmentManager().beginTransaction()
+//                .replace(R.id.nav_host_home_fragment, navHostFragment)
+//                .setPrimaryNavigationFragment(navHostFragment)
+//                .commit();
 
         bottomView.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;

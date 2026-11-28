@@ -3,6 +3,7 @@ package uk.ac.plymouth.hkuspace.sosbooking;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -42,7 +43,17 @@ public abstract class BaseAdapter<T, U extends RecyclerView.ViewHolder> extends 
         U viewHolder = viewHolderFactory().apply(view);
         BaseAdapter self = this;
         if (listener != null) {
-            view.setOnClickListener(v -> {
+            View clickView = view;
+            if (view instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup)view;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    if (vg.getChildAt(i) instanceof Button) {
+                        clickView = vg.getChildAt(i);
+                        break;
+                    }
+                }
+            }
+            clickView.setOnClickListener(v -> {
                 //int position = viewHolder.getBindingAdapterPosition();
                 int position = viewHolder.getAdapterPosition();
                 if (position != RecyclerView.NO_POSITION && listener != null) {

@@ -36,4 +36,12 @@
         tools:layout="@layout/fragment_profile">
     </fragment>
 
+    <fragment
+        android:id="@+id/TimeSelectFragment"
+        android:name="uk.ac.plymouth.hkuspace.sosbooking.TimeSelectFragment"
+        android:label="@string/timeselect_top_title"
+        tools:layout="@layout/fragment_time_select">
+    </fragment>
+
+
 </navigation>

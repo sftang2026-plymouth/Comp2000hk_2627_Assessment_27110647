@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="orange">#FFCC5500</color>
     <color name="sky_blue">#FF008CFF</color>
+    <color name="red">#FF00</color>
 </resources>

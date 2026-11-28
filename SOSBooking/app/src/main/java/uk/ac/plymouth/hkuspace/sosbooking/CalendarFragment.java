@@ -9,6 +9,10 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
+import androidx.navigation.ViewKt;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,6 +31,8 @@ import com.kizitonwose.calendar.view.ViewContainer;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.TextStyle;
 import java.time.temporal.WeekFields;
 import java.util.ArrayList;
@@ -125,22 +131,36 @@ public class CalendarFragment extends Fragment {
             super(view);
             calendarDayText = view.findViewById(R.id.tv_calendar_day);
 
-            view.setOnClickListener(v -> {
+            calendarDayText.setOnClickListener(v -> {
                 if (day.getPosition() == DayPosition.MonthDate) {
-                    LocalDate oldDate = selectedDate;
-                    selectedDate = day.getDate();
 
-                    CalendarView calendarView = getView().findViewById(R.id.cv_day);
-                    calendarView.notifyDateChanged(selectedDate);
-                    if (oldDate != null) {
-                        calendarView.notifyDateChanged(oldDate);
-                    }
+                    Bundle b = new Bundle();
+                    b.putString("Date", day.getDate().format(DateTimeFormatter.ISO_DATE));
+
+//                    NavHostFragment navHostFragment = (NavHostFragment) getParentFragmentManager().findFragmentById(R.id.nav_host_home_fragment);
+//                    navHostFragment.getNavController().navigate(R.id.action_to_TimeSelectFragment);
+
+
+
+                    getParentFragmentManager().beginTransaction()
+                            .replace(R.id.nav_host_home_fragment, TimeSelectFragment.class, b)
+                            .addToBackStack(null)
+                            .commit();
+
+//                    LocalDate oldDate = selectedDate;
+//                    selectedDate = day.getDate();
+//
+//                    CalendarView calendarView = getView().findViewById(R.id.cv_day);
+//                    calendarView.notifyDateChanged(selectedDate);
+//                    if (oldDate != null) {
+//                        calendarView.notifyDateChanged(oldDate);
+//                    }
                 }
             });
         }
     }
 
-    public class MonthHeaderContainer extends ViewContainer {
+    public static class MonthHeaderContainer extends ViewContainer {
         public final TextView textView;
 
         public MonthHeaderContainer(@NonNull View view) {
