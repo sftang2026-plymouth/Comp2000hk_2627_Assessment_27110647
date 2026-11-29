@@ -50,4 +50,6 @@
     <string name="error_invalidendtime">End time is not a 24-H time</string>
     <string name="error_invalidemail">Email is not valid</string>
     <string name="error_smallerendtime">Start time is later than end time</string>
+
+    <string name="profile_changepassword">Change Password</string>
 </resources>

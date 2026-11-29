@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 public class ProfileFragment extends Fragment {
 
@@ -30,7 +31,11 @@ public class ProfileFragment extends Fragment {
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
-        // TODO: Use the ViewModel
+        mViewModel.getProfile().observe(getViewLifecycleOwner(), profile -> {
+            ((TextView)getView().findViewById(R.id.tv_user)).setText(profile.getName());
+            ((TextView)getView().findViewById(R.id.tv_role)).setText(profile.getRole());
+            ((TextView)getView().findViewById(R.id.tv_email)).setText(profile.getEmail());
+        });
     }
 
 }
