@@ -7,11 +7,14 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class ProfileFragment extends Fragment {
 
@@ -24,7 +27,28 @@ public class ProfileFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_profile, container, false);
+        View v = inflater.inflate(R.layout.fragment_profile, container, false);
+        v.findViewById(R.id.btn_logout).setOnClickListener(view -> {
+            new MaterialAlertDialogBuilder(getActivity())
+                    .setMessage(R.string.profile_logout_popup)
+                    .setPositiveButton("Yes", (dialog, which) -> {
+                        logout();
+                        dialog.dismiss();
+                    })
+                    .setNegativeButton("No", (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
+        v.findViewById(R.id.btn_changepassword).setOnClickListener(view -> {
+            Bundle b = new Bundle();
+
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.nav_host_home_fragment, ChangePasswordFragment.class, b)
+                    .addToBackStack(null)
+                    .commit();
+        });
+        return v;
     }
 
     @Override
@@ -38,4 +62,10 @@ public class ProfileFragment extends Fragment {
         });
     }
 
+    public void logout() {
+
+        Fragment homeFragment = getParentFragmentManager().findFragmentById(R.id.nav_host_home_fragment);
+        NavHostFragment.findNavController(homeFragment)
+                .navigate(R.id.action_to_LoginFragment);
+    }
 }

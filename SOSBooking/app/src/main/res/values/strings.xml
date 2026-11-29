@@ -52,4 +52,12 @@
     <string name="error_smallerendtime">Start time is later than end time</string>
 
     <string name="profile_changepassword">Change Password</string>
+    <string name="profile_logout">Logout</string>
+    <string name="profile_logout_popup">Are you sure to logout?</string>
+
+    <string name="changepassword_oldpassword">Old Password</string>
+    <string name="changepassword_newpassword">New Password</string>
+    <string name="changepassword_passwordchanged">Password changed</string>
+
+    <string name="error_passworddistinct">Password are not same</string>
 </resources>

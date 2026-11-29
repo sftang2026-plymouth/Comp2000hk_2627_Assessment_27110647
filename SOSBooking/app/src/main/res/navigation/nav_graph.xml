@@ -33,6 +33,11 @@
         android:name="uk.ac.plymouth.hkuspace.sosbooking.HomeFragment"
         android:label="@string/home_top_title"
         tools:layout="@layout/fragment_home">
-
+        <action
+            android:id="@+id/action_to_LoginFragment"
+            app:destination="@id/LoginFragment"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
     </fragment>
 </navigation>
