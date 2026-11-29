@@ -1,0 +1,269 @@
+31e3a0b Benjamin Mon Nov 30 00:46:43 2026 +0800  (HEAD -> main, origin/main, origin/HEAD) <code> minor bug fix, add dashboard redirect
+ SOSBooking/.idea/deploymentTargetSelector.xml      |  4 +-
+ .../hkuspace/sosbooking/DashboardFragment.java     | 74 ++++++++++++++--------
+ .../hkuspace/sosbooking/DashboardViewModel.java    | 11 +++-
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java |  2 +
+ 4 files changed, 62 insertions(+), 29 deletions(-)
+
+a735a22 Benjamin Mon Nov 30 00:30:53 2026 +0800  <code> update logout and change password
+ .../sosbooking/ChangePasswordFragment.java         |  64 +++++++++++++
+ .../hkuspace/sosbooking/ProfileFragment.java       |  32 ++++++-
+ .../main/res/layout/fragment_change_password.xml   | 103 +++++++++++++++++++++
+ .../app/src/main/res/layout/fragment_profile.xml   |  17 +++-
+ .../app/src/main/res/navigation/nav_graph.xml      |   7 +-
+ SOSBooking/app/src/main/res/values/strings.xml     |   8 ++
+ 6 files changed, 228 insertions(+), 3 deletions(-)
+
+e2838ca Benjamin Sun Nov 29 19:39:43 2026 +0800  <code> update profile page
+ .../hkuspace/sosbooking/ProfileFragment.java       |   7 +-
+ .../hkuspace/sosbooking/ProfileViewModel.java      |  54 +++++++++-
+ .../app/src/main/res/drawable/ic_big_user.xml      |  20 ++++
+ SOSBooking/app/src/main/res/drawable/ic_email.xml  |  20 ++++
+ SOSBooking/app/src/main/res/drawable/ic_role.xml   |  20 ++++
+ SOSBooking/app/src/main/res/drawable/ic_user.xml   |   2 +-
+ .../app/src/main/res/layout/fragment_profile.xml   | 120 ++++++++++++++++++++-
+ SOSBooking/app/src/main/res/values/strings.xml     |   2 +
+ 8 files changed, 237 insertions(+), 8 deletions(-)
+
+4cd09c6 Benjamin Sun Nov 29 18:59:29 2026 +0800  <code> update forget password popup
+ .../sosbooking/ForgetPasswordFragment.java         | 24 ++++++++++++++++++++--
+ SOSBooking/app/src/main/res/values/strings.xml     |  3 +++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+
+84f1f39 Benjamin Sun Nov 29 18:52:14 2026 +0800  <code> update my booking fragment and link to booking
+ .../hkuspace/sosbooking/BookingFragment.java       | 84 ++++++++++++++++++++-
+ .../hkuspace/sosbooking/MyBookingFragment.java     | 82 ++++++++++++++++++++-
+ .../hkuspace/sosbooking/MyBookingViewModel.java    | 85 +++++++++++++++++++++-
+ .../hkuspace/sosbooking/TimeSelectFragment.java    | 18 ++---
+ .../app/src/main/res/drawable/item_background.xml  | 11 +++
+ .../app/src/main/res/layout/fragment_booking.xml   | 34 ++++++++-
+ .../src/main/res/layout/fragment_my_booking.xml    | 17 ++++-
+ .../app/src/main/res/layout/item_booking.xml       | 49 +++++++++++++
+ SOSBooking/app/src/main/res/values/colors.xml      |  3 +-
+ SOSBooking/app/src/main/res/values/strings.xml     |  4 +
+ 10 files changed, 365 insertions(+), 22 deletions(-)
+
+c53c55b Benjamin Sun Nov 29 17:10:22 2026 +0800  <code> add selected background
+ .../plymouth/hkuspace/sosbooking/BaseAdapter.java  |  6 +++
+ .../hkuspace/sosbooking/DashboardFragment.java     | 43 +++++++++++++++++++++-
+ .../hkuspace/sosbooking/TimeSelectFragment.java    | 15 ++++++++
+ .../app/src/main/res/color/room_background.xml     |  6 +++
+ .../src/main/res/layout/fragment_time_select.xml   |  7 ++++
+ SOSBooking/app/src/main/res/layout/item_time.xml   |  2 +-
+ 6 files changed, 77 insertions(+), 2 deletions(-)
+
+a0ecbae Benjamin Sun Nov 29 14:34:38 2026 +0800  <code> add booking page
+ .../hkuspace/sosbooking/BookingFragment.java       | 161 +++++++++++++++++++++
+ .../hkuspace/sosbooking/BookingViewModel.java      |   7 +
+ .../hkuspace/sosbooking/CalendarFragment.java      |   3 +
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java |  27 ++--
+ .../hkuspace/sosbooking/LoginFragment.java         |   1 +
+ .../hkuspace/sosbooking/TimeSelectFragment.java    |  12 ++
+ SOSBooking/app/src/main/res/drawable/ic_date.xml   |  20 +++
+ SOSBooking/app/src/main/res/drawable/ic_remark.xml |  20 +++
+ SOSBooking/app/src/main/res/drawable/ic_time.xml   |  22 +++
+ SOSBooking/app/src/main/res/drawable/ic_title.xml  |  20 +++
+ SOSBooking/app/src/main/res/drawable/ic_user.xml   |  20 +++
+ SOSBooking/app/src/main/res/drawable/ic_venue.xml  |  20 +++
+ .../app/src/main/res/layout/fragment_booking.xml   |  85 +++++++++++
+ .../app/src/main/res/layout/item_booking_view.xml  | 158 ++++++++++++++++++++
+ SOSBooking/app/src/main/res/values/colors.xml      |   1 +
+ SOSBooking/app/src/main/res/values/strings.xml     |  12 ++
+ 16 files changed, 576 insertions(+), 13 deletions(-)
+
+78a588b Benjamin Sun Nov 29 12:12:38 2026 +0800  <code> apply orientation
+ .../hkuspace/sosbooking/CalendarFragment.java      |  4 +-
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java | 51 +++++++++++++++++-----
+ .../plymouth/hkuspace/sosbooking/MainActivity.java |  1 +
+ .../hkuspace/sosbooking/TimeSelectFragment.java    | 21 +++++----
+ .../app/src/main/res/layout-land/fragment_home.xml | 33 ++++++++++++++
+ .../app/src/main/res/layout/fragment_calendar.xml  |  1 +
+ .../src/main/res/layout/fragment_time_select.xml   | 26 +++++++----
+ .../main/res/layout/item_calendar_day_layout.xml   |  2 +
+ 8 files changed, 109 insertions(+), 30 deletions(-)
+
+21fc959 Benjamin Sun Nov 29 07:12:42 2026 +0800  <code> add time select page
+ .../plymouth/hkuspace/sosbooking/BaseAdapter.java  |  13 +-
+ .../hkuspace/sosbooking/CalendarFragment.java      |  38 +++-
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java |  25 ++-
+ .../hkuspace/sosbooking/TimeSelectFragment.java    | 201 +++++++++++++++++++++
+ .../hkuspace/sosbooking/TimeSelectViewModel.java   |  57 ++++++
+ .../app/src/main/res/drawable-night/bird.png       | Bin 0 -> 29135 bytes
+ SOSBooking/app/src/main/res/drawable/ic_back.xml   |  20 ++
+ .../src/main/res/layout/fragment_time_select.xml   | 166 +++++++++++++++++
+ SOSBooking/app/src/main/res/layout/item_time.xml   |  26 +++
+ .../app/src/main/res/navigation/nav_graph_home.xml |   8 +
+ SOSBooking/app/src/main/res/values/colors.xml      |   1 +
+ SOSBooking/app/src/main/res/values/strings.xml     |   2 +
+ 12 files changed, 544 insertions(+), 13 deletions(-)
+
+25bf4e3 Benjamin Sun Nov 29 01:16:33 2026 +0800  <code> add calendar view in calendar fragment
+ SOSBooking/app/build.gradle.kts                    |   3 +
+ .../hkuspace/sosbooking/CalendarFragment.java      | 119 ++++++++++++++++++++-
+ .../hkuspace/sosbooking/CalendarViewModel.java     |  34 +++++-
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java |   3 +
+ .../uk/ac/plymouth/hkuspace/sosbooking/Util.java   |  19 ++++
+ .../src/main/res/color/calendar_day_background.xml |   6 ++
+ .../src/main/res/drawable/ic_calendar_border.xml   |  13 +++
+ .../app/src/main/res/layout/fragment_calendar.xml  |  17 ++-
+ .../app/src/main/res/layout/fragment_home.xml      |   2 +-
+ .../app/src/main/res/layout/fragment_login.xml     |   2 +-
+ .../main/res/layout/item_calendar_day_layout.xml   |  26 +++++
+ .../main/res/layout/item_calendar_month_header.xml |  21 ++++
+ .../app/src/main/res/values-night/colors.xml       |   6 ++
+ SOSBooking/app/src/main/res/values/colors.xml      |   2 +
+ SOSBooking/gradle/libs.versions.toml               |   4 +
+ 15 files changed, 268 insertions(+), 9 deletions(-)
+
+5e1ed76 Benjamin Sat Nov 28 22:38:20 2026 +0800  add adapters for dashboard fragment
+ .../plymouth/hkuspace/sosbooking/BaseAdapter.java  |  65 +++++++++++++
+ .../hkuspace/sosbooking/DashboardFragment.java     |  85 ++++++++++++++++-
+ .../hkuspace/sosbooking/DashboardViewModel.java    | 103 ++++++++++++++++++++-
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java |  13 +++
+ .../hkuspace/sosbooking/LoginFragment.java         |   4 +-
+ .../app/src/main/res/layout/fragment_dashboard.xml |  97 ++++++++++++++++++-
+ .../app/src/main/res/layout/item_request.xml       |  25 +++++
+ .../app/src/main/res/layout/item_suggestion.xml    |  31 +++++++
+ SOSBooking/app/src/main/res/values/strings.xml     |   4 +
+ 9 files changed, 420 insertions(+), 7 deletions(-)
+
+9a0ba65 Benjamin Sat Nov 28 16:11:24 2026 +0800  <code> add bottom bar and fragments
+ SOSBooking/.idea/deploymentTargetSelector.xml      |  7 +++
+ .../hkuspace/sosbooking/ApprovalFragment.java      | 36 ++++++++++++++
+ .../hkuspace/sosbooking/ApprovalViewModel.java     |  7 +++
+ .../hkuspace/sosbooking/CalendarFragment.java      | 36 ++++++++++++++
+ .../hkuspace/sosbooking/CalendarViewModel.java     |  7 +++
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java | 57 +++++++++++++++++++++-
+ .../hkuspace/sosbooking/LoginFragment.java         |  2 +
+ .../plymouth/hkuspace/sosbooking/MainActivity.java |  2 +-
+ .../hkuspace/sosbooking/MyBookingFragment.java     | 36 ++++++++++++++
+ .../hkuspace/sosbooking/MyBookingViewModel.java    |  7 +++
+ .../hkuspace/sosbooking/ProfileFragment.java       | 36 ++++++++++++++
+ .../hkuspace/sosbooking/ProfileViewModel.java      |  7 +++
+ .../app/src/main/res/layout/fragment_approval.xml  | 13 +++++
+ .../app/src/main/res/layout/fragment_calendar.xml  | 13 +++++
+ .../app/src/main/res/layout/fragment_dashboard.xml |  2 +-
+ .../app/src/main/res/layout/fragment_home.xml      |  4 +-
+ .../app/src/main/res/layout/fragment_login.xml     |  1 +
+ .../src/main/res/layout/fragment_my_booking.xml    | 13 +++++
+ .../app/src/main/res/layout/fragment_profile.xml   | 13 +++++
+ .../app/src/main/res/menu/bottom_nav_menu.xml      | 10 ++--
+ .../app/src/main/res/navigation/nav_graph.xml      |  9 ++--
+ .../app/src/main/res/navigation/nav_graph_home.xml | 26 +++++++++-
+ SOSBooking/app/src/main/res/values/strings.xml     | 11 ++---
+ 23 files changed, 334 insertions(+), 21 deletions(-)
+
+08e7b60 Benjamin Sat Nov 28 13:52:07 2026 +0800  as previous
+ SOSBooking/app/build.gradle.kts                    |  3 ++
+ .../hkuspace/sosbooking/DashboardFragment.java     | 36 ++++++++++++++++++++++
+ .../hkuspace/sosbooking/DashboardViewModel.java    |  7 +++++
+ .../plymouth/hkuspace/sosbooking/HomeFragment.java | 36 ++++++++++++++++++++++
+ .../hkuspace/sosbooking/HomeViewModel.java         |  7 +++++
+ .../hkuspace/sosbooking/LoginFragment.java         |  3 +-
+ .../app/src/main/res/drawable/ic_approval.xml      | 20 ++++++++++++
+ .../app/src/main/res/drawable/ic_calendar.xml      | 20 ++++++++++++
+ SOSBooking/app/src/main/res/drawable/ic_home.xml   | 20 ++++++++++++
+ .../app/src/main/res/drawable/ic_my_booking.xml    | 20 ++++++++++++
+ .../app/src/main/res/drawable/ic_profile.xml       | 20 ++++++++++++
+ .../app/src/main/res/layout/fragment_dashboard.xml | 13 ++++++++
+ .../app/src/main/res/layout/fragment_home.xml      | 30 ++++++++++++++++++
+ .../app/src/main/res/menu/bottom_nav_menu.xml      |  8 +++++
+ .../app/src/main/res/navigation/nav_graph.xml      | 12 ++++++++
+ SOSBooking/app/src/main/res/values/strings.xml     |  6 ++++
+ SOSBooking/gradle/libs.versions.toml               |  6 ++++
+ 17 files changed, 266 insertions(+), 1 deletion(-)
+
+4d08311 Benjamin Sat Nov 28 13:48:13 2026 +0800  <code> add home and dashboard fragments
+ SOSBooking/app/src/main/res/navigation/nav_graph_home.xml | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+21b3ead Benjamin Thu Nov 26 18:56:39 2026 +0800  <code> add popup and minor changes
+ SOSBooking/.idea/misc.xml                          |  2 +-
+ .../hkuspace/sosbooking/LoginFragment.java         | 30 ++++++++++++++++++++++
+ .../plymouth/hkuspace/sosbooking/MainActivity.java |  1 +
+ .../app/src/main/res/layout/activity_main.xml      |  8 +++++-
+ .../app/src/main/res/layout/fragment_login.xml     | 28 ++++++++++++--------
+ SOSBooking/app/src/main/res/values/strings.xml     |  2 ++
+ 6 files changed, 58 insertions(+), 13 deletions(-)
+
+5be8dde Benjamin Thu Nov 26 18:19:52 2026 +0800  <code> add login page & forget password page
+ SOSBooking/.idea/deviceManager.xml                 |  13 +++
+ .../hkuspace/sosbooking/FirstFragment.java         |  44 --------
+ .../sosbooking/ForgetPasswordFragment.java         |  51 +++++++++
+ .../hkuspace/sosbooking/LoginFragment.java         |  41 +++++++
+ .../plymouth/hkuspace/sosbooking/MainActivity.java |  52 ++++-----
+ .../hkuspace/sosbooking/SecondFragment.java        |  44 --------
+ SOSBooking/app/src/main/res/drawable/bird.png      | Bin 0 -> 29163 bytes
+ .../app/src/main/res/layout/activity_main.xml      |  27 +++--
+ .../app/src/main/res/layout/fragment_first.xml     |  35 ------
+ .../main/res/layout/fragment_forgetpassword.xml    | 106 ++++++++++++++++++
+ .../app/src/main/res/layout/fragment_login.xml     | 120 +++++++++++++++++++++
+ .../app/src/main/res/layout/fragment_second.xml    |  35 ------
+ .../app/src/main/res/navigation/nav_graph.xml      |  21 ++--
+ SOSBooking/app/src/main/res/values/strings.xml     |  53 +++------
+ 14 files changed, 394 insertions(+), 248 deletions(-)
+
+7612f62 Benjamin Thu Nov 26 16:06:15 2026 +0800  First commit
+ SOSBooking/.idea/compiler.xml                 |  6 ++++++
+ SOSBooking/.idea/deploymentTargetSelector.xml | 11 +++++++++++
+ SOSBooking/.idea/vcs.xml                      |  6 ++++++
+ 3 files changed, 23 insertions(+)
+
+b427b91 Benjamin Thu Nov 26 15:57:04 2026 +0800  First commit
+ SOSBooking/.gitignore                              |  15 ++
+ SOSBooking/.idea/.gitignore                        |   3 +
+ SOSBooking/.idea/.name                             |   1 +
+ SOSBooking/.idea/AndroidProjectSystem.xml          |   6 +
+ SOSBooking/.idea/gradle.xml                        |  18 ++
+ SOSBooking/.idea/misc.xml                          |  10 +
+ SOSBooking/.idea/runConfigurations.xml             |  17 ++
+ SOSBooking/app/.gitignore                          |   1 +
+ SOSBooking/app/build.gradle.kts                    |  48 ++++
+ .../sosbooking/ExampleInstrumentedTest.java        |  26 +++
+ SOSBooking/app/src/main/AndroidManifest.xml        |  27 +++
+ .../hkuspace/sosbooking/FirstFragment.java         |  44 ++++
+ .../plymouth/hkuspace/sosbooking/MainActivity.java |  91 ++++++++
+ .../hkuspace/sosbooking/SecondFragment.java        |  44 ++++
+ SOSBooking/app/src/main/keepRules/rules.keep       |  12 +
+ .../main/res/drawable/ic_launcher_background.xml   | 170 ++++++++++++++
+ .../main/res/drawable/ic_launcher_foreground.xml   |  30 +++
+ .../app/src/main/res/layout/activity_main.xml      |  34 +++
+ .../app/src/main/res/layout/content_main.xml       |  19 ++
+ .../app/src/main/res/layout/fragment_first.xml     |  35 +++
+ .../app/src/main/res/layout/fragment_second.xml    |  35 +++
+ SOSBooking/app/src/main/res/menu/menu_main.xml     |  10 +
+ .../src/main/res/mipmap-anydpi-v26/ic_launcher.xml |   6 +
+ .../res/mipmap-anydpi-v26/ic_launcher_round.xml    |   6 +
+ .../app/src/main/res/mipmap-hdpi/ic_launcher.webp  | Bin 0 -> 1404 bytes
+ .../main/res/mipmap-hdpi/ic_launcher_round.webp    | Bin 0 -> 2898 bytes
+ .../app/src/main/res/mipmap-mdpi/ic_launcher.webp  | Bin 0 -> 982 bytes
+ .../main/res/mipmap-mdpi/ic_launcher_round.webp    | Bin 0 -> 1772 bytes
+ .../app/src/main/res/mipmap-xhdpi/ic_launcher.webp | Bin 0 -> 1900 bytes
+ .../main/res/mipmap-xhdpi/ic_launcher_round.webp   | Bin 0 -> 3918 bytes
+ .../src/main/res/mipmap-xxhdpi/ic_launcher.webp    | Bin 0 -> 2884 bytes
+ .../main/res/mipmap-xxhdpi/ic_launcher_round.webp  | Bin 0 -> 5914 bytes
+ .../src/main/res/mipmap-xxxhdpi/ic_launcher.webp   | Bin 0 -> 3844 bytes
+ .../main/res/mipmap-xxxhdpi/ic_launcher_round.webp | Bin 0 -> 7778 bytes
+ .../app/src/main/res/navigation/nav_graph.xml      |  28 +++
+ SOSBooking/app/src/main/res/values-land/dimens.xml |   3 +
+ .../app/src/main/res/values-night/themes.xml       |   7 +
+ SOSBooking/app/src/main/res/values-v23/themes.xml  |   9 +
+ .../app/src/main/res/values-w1240dp/dimens.xml     |   3 +
+ .../app/src/main/res/values-w600dp/dimens.xml      |   3 +
+ SOSBooking/app/src/main/res/values/colors.xml      |   5 +
+ SOSBooking/app/src/main/res/values/dimens.xml      |   3 +
+ SOSBooking/app/src/main/res/values/strings.xml     |  46 ++++
+ SOSBooking/app/src/main/res/values/themes.xml      |   9 +
+ SOSBooking/app/src/main/res/xml/backup_rules.xml   |  13 ++
+ .../app/src/main/res/xml/data_extraction_rules.xml |  19 ++
+ .../hkuspace/sosbooking/ExampleUnitTest.java       |  17 ++
+ SOSBooking/build.gradle.kts                        |   4 +
+ SOSBooking/gradle.properties                       |  17 ++
+ SOSBooking/gradle/gradle-daemon-jvm.properties     |  12 +
+ SOSBooking/gradle/libs.versions.toml               |  26 +++
+ SOSBooking/gradle/wrapper/gradle-wrapper.jar       | Bin 0 -> 45457 bytes
+ .../gradle/wrapper/gradle-wrapper.properties       |   9 +
+ SOSBooking/gradlew                                 | 251 +++++++++++++++++++++
+ SOSBooking/gradlew.bat                             |  94 ++++++++
+ SOSBooking/settings.gradle.kts                     |  27 +++
+ 56 files changed, 1313 insertions(+)
