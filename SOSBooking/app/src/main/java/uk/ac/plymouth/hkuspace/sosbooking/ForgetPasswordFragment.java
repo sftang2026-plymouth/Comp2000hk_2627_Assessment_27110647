@@ -1,9 +1,12 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
@@ -11,6 +14,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import uk.ac.plymouth.hkuspace.sosbooking.databinding.FragmentForgetpasswordBinding;
 
@@ -37,9 +42,24 @@ public class ForgetPasswordFragment extends Fragment {
 
     }
 
-    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+    public void onViewCreated(@NonNull View v, Bundle savedInstanceState) {
+        super.onViewCreated(v, savedInstanceState);
 
+        v.findViewById(R.id.btn_send).setOnClickListener(view -> {
+            String email = ((EditText) v.findViewById(R.id.et_email)).getText().toString().trim();
+            if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                Toast.makeText(getActivity(), R.string.error_invalidemail, Toast.LENGTH_SHORT).show();
+            } else {
+                new MaterialAlertDialogBuilder(getActivity())
+                        .setTitle(R.string.forgetpassword_popup_title)
+                        .setMessage(R.string.forgetpassword_popup_message)
+                        .setNegativeButton("Ok", (dialog, which) -> {
+                            dialog.dismiss();
+                            getActivity().getOnBackPressedDispatcher().onBackPressed();
+                        })
+                        .show();
+            }
+        });
     }
 
     @Override

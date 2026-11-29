@@ -17,6 +17,8 @@
     <string name="forgetpassword_message">Please enter your email address. We will email you a link to reset password.</string>
     <string name="forgetpassword_email">Email</string>
     <string name="forgetpassword_send">Send</string>
+    <string name="forgetpassword_popup_title">Password Reset</string>
+    <string name="forgetpassword_popup_message">Please check your inbox</string>
 
     <string name="home_top_title" />
 
@@ -46,5 +48,6 @@
 
     <string name="error_notitle">Title cannot be empty</string>
     <string name="error_invalidendtime">End time is not a 24-H time</string>
+    <string name="error_invalidemail">Email is not valid</string>
     <string name="error_smallerendtime">Start time is later than end time</string>
 </resources>
