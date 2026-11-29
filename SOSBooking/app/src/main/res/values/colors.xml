@@ -5,5 +5,6 @@
     <color name="orange">#FFCC5500</color>
     <color name="sky_blue">#FF008CFF</color>
     <color name="red">#FF00</color>
-    <color name="dark_grey">#F444</color>
+    <color name="dark_grey">#F666</color>
+    <color name="light_grey">#999</color>
 </resources>

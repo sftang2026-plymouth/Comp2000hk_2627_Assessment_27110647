@@ -40,6 +40,11 @@ public class BookingFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_booking, container, false);
+
+        v.findViewById(R.id.ib_back).setOnClickListener(view -> {
+            getActivity().getOnBackPressedDispatcher().onBackPressed();
+        });
+
         if (getArguments() != null && getArguments().containsKey("Name")) {
             ((TextView)v.findViewById(R.id.tv_user)).setText(getArguments().getString("Name"));
         }
@@ -56,6 +61,28 @@ public class BookingFragment extends Fragment {
         if (getArguments() != null && getArguments().containsKey("Room")) {
             ((TextView)v.findViewById(R.id.tv_room)).setText(getArguments().getString("Room"));
         }
+
+        if (getArguments() != null && getArguments().containsKey("Status")) {
+            v.findViewById(R.id.btn_cancel).setVisibility(View.VISIBLE);
+            v.findViewById(R.id.btn_submit).setVisibility(View.GONE);
+
+            if (getArguments() != null && getArguments().containsKey("Title")) {
+                ((TextView)v.findViewById(R.id.tv_title)).setText(getArguments().getString("Title"));
+                ((EditText)v.findViewById(R.id.et_title)).setText(getArguments().getString("Title"));
+                v.findViewById(R.id.et_title).setVisibility(View.GONE);
+            }
+            if (getArguments() != null && getArguments().containsKey("EndTime")) {
+                ((TextView)v.findViewById(R.id.tv_time)).setText(tempTime + " - " + getArguments().getString("EndTime"));
+                ((EditText)v.findViewById(R.id.et_endTime)).setText(getArguments().getString("EndTime"));
+                v.findViewById(R.id.et_endTime).setVisibility(View.GONE);
+            }
+            if (getArguments() != null && getArguments().containsKey("Remark")) {
+                ((TextView)v.findViewById(R.id.tv_remark)).setText(getArguments().getString("Remark"));
+                ((EditText)v.findViewById(R.id.et_remark)).setText(getArguments().getString("Remark"));
+                v.findViewById(R.id.et_remark).setVisibility(View.GONE);
+            }
+        }
+
         final String finalStartTime = tempTime;
         TextViewKt.doAfterTextChanged(((EditText)v.findViewById(R.id.et_endTime)), editable -> {
             String text = editable != null ? editable.toString() : "";
@@ -81,6 +108,17 @@ public class BookingFragment extends Fragment {
             return Unit.INSTANCE;
         });
 
+        v.findViewById(R.id.btn_cancel).setOnClickListener(view -> {
+            String title = ((EditText) v.findViewById(R.id.et_title)).getText().toString().trim();
+            String endTime = ((EditText) v.findViewById(R.id.et_endTime)).getText().toString().trim();
+            String room = ((TextView) v.findViewById(R.id.tv_room)).getText().toString();
+            String date = ((TextView) v.findViewById(R.id.tv_date)).getText().toString();
+            String startTime = finalStartTime;
+            String user = ((TextView) v.findViewById(R.id.tv_user)).getText().toString();
+            String remark = ((EditText) v.findViewById(R.id.et_remark)).getText().toString().trim();
+
+            cancelConfirmationPopup(room, date, startTime, endTime, title, user, remark);
+        });
         v.findViewById(R.id.btn_submit).setOnClickListener(view -> {
             String title = ((EditText) v.findViewById(R.id.et_title)).getText().toString().trim();
             String endTime = ((EditText) v.findViewById(R.id.et_endTime)).getText().toString().trim();
@@ -98,7 +136,7 @@ public class BookingFragment extends Fragment {
                 String user = ((TextView) v.findViewById(R.id.tv_user)).getText().toString();
                 String remark = ((EditText) v.findViewById(R.id.et_remark)).getText().toString().trim();
 
-                sendConfirmationPopup(room, date, startTime, endTime, title, user, remark);
+                submitConfirmationPopup(room, date, startTime, endTime, title, user, remark);
             }
         });
 
@@ -106,7 +144,7 @@ public class BookingFragment extends Fragment {
         return v;
     }
 
-    private void sendConfirmationPopup(String room, String date, String startTime, String endTime, String title, String user, String remark) {
+    private void submitConfirmationPopup(String room, String date, String startTime, String endTime, String title, String user, String remark) {
         StringBuilder popupMessage = new StringBuilder(getString(R.string.booking_confirm_message));
         popupMessage.append("\n\n");
         popupMessage.append("Room : " + room);
@@ -135,9 +173,51 @@ public class BookingFragment extends Fragment {
                 })
                 .show();
     }
+    private void cancelConfirmationPopup(String room, String date, String startTime, String endTime, String title, String user, String remark) {
+        StringBuilder popupMessage = new StringBuilder(getString(R.string.booking_cancel_confirm_message));
+        popupMessage.append("\n\n");
+        popupMessage.append("Room : " + room);
+        popupMessage.append("\n");
+        popupMessage.append("Date : " + date);
+        popupMessage.append("\n");
+        popupMessage.append("Start Time : " + startTime);
+        popupMessage.append("\n");
+        popupMessage.append("End Time : " + endTime);
+        popupMessage.append("\n");
+        popupMessage.append("Title : " + title);
+        popupMessage.append("\n");
+        popupMessage.append("User : " + user);
+        popupMessage.append("\n");
+        popupMessage.append("Remark : " + remark);
+
+        new MaterialAlertDialogBuilder(getActivity())
+                .setTitle(R.string.booking_cancel_confirm_title)
+                .setMessage(popupMessage)
+                .setPositiveButton("Yes", (dialog, which) -> {
+                    cancelCompleted();
+                    dialog.dismiss();
+                })
+                .setNegativeButton("No", (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .show();
+    }
 
     public void sendCompleted() {
         Toast.makeText(getActivity(), R.string.booking_submit_successful, Toast.LENGTH_SHORT).show();
+
+        BottomNavigationView bottomView = getActivity().findViewById(R.id.bottom_navigation);
+        if (bottomView != null) {
+            bottomView.setSelectedItemId(R.id.MyBookingFragment);
+        }
+        NavigationRailView leftView = getActivity().findViewById(R.id.left_navigation);
+        if (leftView != null) {
+            bottomView.setSelectedItemId(R.id.MyBookingFragment);
+        }
+    }
+
+    public void cancelCompleted() {
+        Toast.makeText(getActivity(), R.string.booking_cancel_successful, Toast.LENGTH_SHORT).show();
 
         BottomNavigationView bottomView = getActivity().findViewById(R.id.bottom_navigation);
         if (bottomView != null) {

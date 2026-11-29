@@ -1,6 +1,5 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -9,16 +8,13 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.fragment.FragmentKt;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.GridView;
 import android.widget.TextView;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
 import java.time.LocalDate;
@@ -184,24 +180,24 @@ public class TimeSelectFragment extends Fragment {
 
         @Override
         protected void setItemToViewHolder(TimeViewHolder holder, int position, String item) {
-            holder.tvTitle.setText(item);
-            holder.tvTitle.setSelected(position == selectedPosition);
+            holder.tvTime.setText(item);
+            holder.tvTime.setSelected(position == selectedPosition);
             if (_occupied.stream().anyMatch(bookingDayTime -> Objects.equals(bookingDayTime.time, item) && bookingDayTime.roomsOccupied.size() == 7)) {
-                TimeSelectFragment.setTextColor(holder.tvTitle, 2);
+                TimeSelectFragment.setTextColor(holder.tvTime, 2);
             } else if (_occupied.stream().anyMatch(bookingDayTime -> Objects.equals(bookingDayTime.time, item))) {
-                TimeSelectFragment.setTextColor(holder.tvTitle, 1);
+                TimeSelectFragment.setTextColor(holder.tvTime, 1);
             } else {
-                TimeSelectFragment.setTextColor(holder.tvTitle, 0);
+                TimeSelectFragment.setTextColor(holder.tvTime, 0);
             }
         }
     }
 
     public static class TimeViewHolder extends RecyclerView.ViewHolder {
-        MaterialButton tvTitle;
+        MaterialButton tvTime;
 
         public TimeViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvTitle = itemView.findViewById(R.id.tv_time);
+            tvTime = itemView.findViewById(R.id.tv_time);
         }
     }
 

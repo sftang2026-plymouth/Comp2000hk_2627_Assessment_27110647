@@ -33,12 +33,16 @@
     <string name="timeselect_top_title" />
 
     <string name="booking_submit">Submit</string>
+    <string name="booking_cancel">Cancel</string>
     <string name="booking_remark">Remark</string>
     <string name="booking_title">Title</string>
     <string name="booking_end_time">End Time</string>
+    <string name="booking_cancel_confirm_title">Cancel Confirmation</string>
+    <string name="booking_cancel_confirm_message">Do you want to cancel the request?</string>
     <string name="booking_confirm_title">Submit Confirmation</string>
     <string name="booking_confirm_message">Please verify your submission</string>
     <string name="booking_submit_successful">Submit request successful</string>
+    <string name="booking_cancel_successful">Cancel request successful</string>
 
     <string name="error_notitle">Title cannot be empty</string>
     <string name="error_invalidendtime">End time is not a 24-H time</string>
