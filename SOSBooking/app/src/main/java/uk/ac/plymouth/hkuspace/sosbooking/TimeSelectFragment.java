@@ -104,13 +104,13 @@ public class TimeSelectFragment extends Fragment {
             boolean m5Occupied = occupied.stream().anyMatch(bookingDayTime -> bookingDayTime.time.equals(currentTime) && bookingDayTime.roomsOccupied.contains("M5"));
             boolean s1Occupied = occupied.stream().anyMatch(bookingDayTime -> bookingDayTime.time.equals(currentTime) && bookingDayTime.roomsOccupied.contains("S1"));
             boolean s2Occupied = occupied.stream().anyMatch(bookingDayTime -> bookingDayTime.time.equals(currentTime) && bookingDayTime.roomsOccupied.contains("S2"));
-            setTextColor((getView().findViewById(R.id.btn_m1)), m1Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_m2)), m2Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_m3)), m3Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_m4)), m4Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_m5)), m5Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_s1)), s1Occupied ? 2 : 0);
-            setTextColor((getView().findViewById(R.id.btn_s2)), s2Occupied ? 2 : 0);
+            setTextColor((getView().findViewById(R.id.btn_m1)), m1Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_m2)), m2Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_m3)), m3Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_m4)), m4Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_m5)), m5Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_s1)), s1Occupied ? 2 : 0, true);
+            setTextColor((getView().findViewById(R.id.btn_s2)), s2Occupied ? 2 : 0, true);
 
         }
 
@@ -178,10 +178,13 @@ public class TimeSelectFragment extends Fragment {
         }
     }
 
-
     public static void setTextColor(MaterialButton button, int type) {
+        setTextColor(button, type, false);
+    }
+
+    public static void setTextColor(MaterialButton button, int type, boolean invertDefault) {
         if (type == 0) {
-            button.setTextColor(Util.getThemeColor(button.getContext(), android.R.attr.textColorPrimary));
+            button.setTextColor(ContextCompat.getColor(button.getContext(), invertDefault ? R.color.white : R.color.black));
         } else if (type == 1) {
             button.setTextColor(ContextCompat.getColor(button.getContext(), R.color.orange));
         } else if (type == 2) {

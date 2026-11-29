@@ -71,7 +71,9 @@ public class CalendarFragment extends Fragment {
 
                 if (calendarDay.getPosition() == DayPosition.MonthDate) {
                     textView.setVisibility(View.VISIBLE);
-                    if (occupied.stream().anyMatch(bookingDay -> calendarDay.getDate().equals(bookingDay.date))) {
+                    if (occupied.stream().anyMatch(bookingDay -> calendarDay.getDate().equals(bookingDay.date) && bookingDay.percent >= 1)) {
+                        textView.setTextColor(ContextCompat.getColor(container.getView().getContext(), R.color.red));
+                    } else if (occupied.stream().anyMatch(bookingDay -> calendarDay.getDate().equals(bookingDay.date))) {
                         textView.setTextColor(ContextCompat.getColor(container.getView().getContext(), R.color.orange));
                     } else {
                         textView.setTextColor(Util.getThemeColor(container.getView().getContext(), android.R.attr.textColorPrimary));
