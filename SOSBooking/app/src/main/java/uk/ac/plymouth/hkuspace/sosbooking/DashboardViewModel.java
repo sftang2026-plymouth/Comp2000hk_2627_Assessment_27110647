@@ -48,6 +48,15 @@ public class DashboardViewModel extends ViewModel {
             this.room = "";
         }
 
+        public SuggestionItem(String title, String subtitle, String date, String time, String room) {
+            this.title = title;
+            this.subtitle = subtitle;
+            this.type = ItemType.ItemType_DateTime;
+            this.date = date;
+            this.time = time;
+            this.room = room;
+        }
+
         public String getTitle() {
             return title;
         }
@@ -92,7 +101,7 @@ public class DashboardViewModel extends ViewModel {
         List<SuggestionItem> listSuggestions = new ArrayList<SuggestionItem>();
         listSuggestions.add(new SuggestionItem("Today", "", "26-11-2026"));
         listSuggestions.add(new SuggestionItem("Tomorrow", "", "27-11-2026"));
-        listSuggestions.add(new SuggestionItem("Next Monday", "15:00", "30-11-2026", "15:00"));
+        listSuggestions.add(new SuggestionItem("Next Monday", "15:00 @ S1", "30-11-2026", "15:00", "S1"));
         itemsSuggestion.setValue(listSuggestions);
 
         List<BookingItem> listUpcoming = new ArrayList<BookingItem>();

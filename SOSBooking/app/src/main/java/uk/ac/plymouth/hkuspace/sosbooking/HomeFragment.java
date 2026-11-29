@@ -129,10 +129,12 @@ public class HomeFragment extends Fragment {
         BottomNavigationView bottomView = view.findViewById(R.id.bottom_navigation);
         if (bottomView != null) {
             bottomView.setOnItemSelectedListener(redirect::apply);
+            bottomView.setSelectedItemId(R.id.DashboardFragment);
         }
         NavigationRailView leftView = view.findViewById(R.id.left_navigation);
         if (leftView != null) {
             leftView.setOnItemSelectedListener(redirect::apply);
+            leftView.setSelectedItemId(R.id.DashboardFragment);
         }
     }
 

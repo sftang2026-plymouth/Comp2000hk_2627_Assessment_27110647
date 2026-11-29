@@ -18,9 +18,11 @@ import android.widget.TextView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigationrail.NavigationRailView;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.function.Function;
 
 public class DashboardFragment extends Fragment {
@@ -48,36 +50,56 @@ public class DashboardFragment extends Fragment {
 
         SuggestionItemAdapter suggestionItemAdapter = new SuggestionItemAdapter();
         suggestionItemAdapter.setListener((adapter, item, position) -> {
-            if (position == 0) {
-                LocalDate today = LocalDate.now();
 
-                Bundle a = new Bundle();
-                if (getArguments() != null && getArguments().containsKey("Name")) {
-                    a.putString("Name", getArguments().getString("Name"));
-                }
-                Bundle b = new Bundle();
-                b.putString("Date", today.format(DateTimeFormatter.ISO_DATE));
-                if (getArguments() != null && getArguments().containsKey("Name")) {
-                    b.putString("Name", getArguments().getString("Name"));
-                }
-                final FragmentManager parentFragmentManager = getParentFragmentManager();
-                parentFragmentManager.beginTransaction()
-                        .setReorderingAllowed(true)
-                        .replace(R.id.nav_host_home_fragment, CalendarFragment.class, a)
-                        .replace(R.id.nav_host_home_fragment, TimeSelectFragment.class, b)
-                        .commit();
-
-                BottomNavigationView bottomView = getActivity().findViewById(R.id.bottom_navigation);
-                if (bottomView != null) {
-                    //bottomView.setSelectedItemId(R.id.CalendarFragment);
-                    bottomView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
-                }
-                NavigationRailView leftView = getActivity().findViewById(R.id.left_navigation);
-                if (leftView != null) {
-                    //leftView.setSelectedItemId(R.id.CalendarFragment);
-                    leftView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
-                }
+            String time = null;
+            String room = null;
+            LocalDate date = LocalDate.now();
+            if (position == 1) {
+                date = date.plusDays(1);
+            } else if (position == 2) {
+                date = date.with(TemporalAdjusters.next(DayOfWeek.MONDAY));
+                time = "15:00";
+                room = "S1";
             }
+
+            Bundle b = new Bundle();
+            b.putString("Date", date.format(DateTimeFormatter.ISO_DATE));
+            if (getArguments() != null && getArguments().containsKey("Name")) {
+                b.putString("Name", getArguments().getString("Name"));
+            }
+            final FragmentManager parentFragmentManager = getParentFragmentManager();
+            if (time != null && room != null) {
+                b.putString("Time", time);
+                b.putString("Room", room);
+
+                parentFragmentManager.beginTransaction()
+                        .replace(R.id.nav_host_home_fragment, BookingFragment.class, b)
+                        .addToBackStack(null)
+                        .commit();
+            } else {
+                parentFragmentManager.beginTransaction()
+                        .replace(R.id.nav_host_home_fragment, TimeSelectFragment.class, b)
+                        .addToBackStack(null)
+                        .commit();
+            }
+
+//                final FragmentManager parentFragmentManager = getParentFragmentManager();
+//                parentFragmentManager.beginTransaction()
+//                        .setReorderingAllowed(true)
+//                        .replace(R.id.nav_host_home_fragment, CalendarFragment.class, a)
+//                        .replace(R.id.nav_host_home_fragment, TimeSelectFragment.class, b)
+//                        .commit();
+//
+//                BottomNavigationView bottomView = getActivity().findViewById(R.id.bottom_navigation);
+//                if (bottomView != null) {
+//                    //bottomView.setSelectedItemId(R.id.CalendarFragment);
+//                    bottomView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
+//                }
+//                NavigationRailView leftView = getActivity().findViewById(R.id.left_navigation);
+//                if (leftView != null) {
+//                    //leftView.setSelectedItemId(R.id.CalendarFragment);
+//                    leftView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
+//                }
         });
         ((RecyclerView)getView().findViewById(R.id.rv_suggestion)).setAdapter(suggestionItemAdapter);
         BookingItemAdapter upcomingItemAdapter = new BookingItemAdapter();
