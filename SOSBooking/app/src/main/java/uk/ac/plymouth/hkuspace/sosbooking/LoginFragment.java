@@ -54,6 +54,7 @@ public class LoginFragment extends Fragment {
             if (username.equals("Staff") && password.equals("Staff")) {
                 Bundle b = new Bundle();
                 b.putString("Type", "Employee");
+                b.putString("Name", username);
                 NavHostFragment.findNavController(LoginFragment.this)
                         .navigate(R.id.action_to_HomeFragment, b);
             } else {

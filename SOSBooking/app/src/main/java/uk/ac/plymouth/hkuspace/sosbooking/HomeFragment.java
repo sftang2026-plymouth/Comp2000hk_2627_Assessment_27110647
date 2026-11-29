@@ -99,23 +99,28 @@ public class HomeFragment extends Fragment {
 //                .commit();
 
         Function<MenuItem, Boolean> redirect = item -> {
-            Fragment selectedFragment = null;
+            Class<? extends Fragment> selectedFragment = null;
             int id = item.getItemId();
 
             if (id == R.id.DashboardFragment) {
-                selectedFragment = new DashboardFragment();
+                selectedFragment = DashboardFragment.class;
             } else if (id == R.id.CalendarFragment) {
-                selectedFragment = new CalendarFragment();
+                selectedFragment = CalendarFragment.class;
             } else if (id == R.id.MyBookingFragment) {
-                selectedFragment = new MyBookingFragment();
+                selectedFragment = MyBookingFragment.class;
             } else if (id == R.id.ApprovalFragment) {
-                selectedFragment = new ApprovalFragment();
+                selectedFragment = ApprovalFragment.class;
             } else if (id == R.id.ProfileFragment) {
-                selectedFragment = new ProfileFragment();
+                selectedFragment = ProfileFragment.class;
+            }
+            Bundle b = new Bundle();
+
+            if (getArguments() != null && getArguments().containsKey("Name")) {
+                b.putString("Name", getArguments().getString("Name"));
             }
             if (selectedFragment != null) {
                 getChildFragmentManager().beginTransaction()
-                        .replace(R.id.nav_host_home_fragment, selectedFragment)
+                        .replace(R.id.nav_host_home_fragment, selectedFragment, b)
                         .commit();
                 return true;
             }
@@ -123,15 +128,11 @@ public class HomeFragment extends Fragment {
         };
         BottomNavigationView bottomView = view.findViewById(R.id.bottom_navigation);
         if (bottomView != null) {
-            bottomView.setOnItemSelectedListener(item -> {
-                return redirect.apply(item);
-            });
+            bottomView.setOnItemSelectedListener(redirect::apply);
         }
         NavigationRailView leftView = view.findViewById(R.id.left_navigation);
         if (leftView != null) {
-            leftView.setOnItemSelectedListener(item -> {
-                return redirect.apply(item);
-            });
+            leftView.setOnItemSelectedListener(redirect::apply);
         }
     }
 

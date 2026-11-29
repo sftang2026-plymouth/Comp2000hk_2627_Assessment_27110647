@@ -138,6 +138,9 @@ public class CalendarFragment extends Fragment {
 
                     Bundle b = new Bundle();
                     b.putString("Date", day.getDate().format(DateTimeFormatter.ISO_DATE));
+                    if (getArguments() != null && getArguments().containsKey("Name")) {
+                        b.putString("Name", getArguments().getString("Name"));
+                    }
 
 //                    NavHostFragment navHostFragment = (NavHostFragment) getParentFragmentManager().findFragmentById(R.id.nav_host_home_fragment);
 //                    navHostFragment.getNavController().navigate(R.id.action_to_TimeSelectFragment);

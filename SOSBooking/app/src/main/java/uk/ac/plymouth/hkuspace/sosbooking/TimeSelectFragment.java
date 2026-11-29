@@ -116,6 +116,18 @@ public class TimeSelectFragment extends Fragment {
 
         if (!this.currentDate.isEmpty() && !this.currentTime.isEmpty() && !this.currentRoom.isEmpty()) {
 
+            Bundle b = new Bundle();
+            b.putString("Date", currentDate);
+            b.putString("Time", currentTime);
+            b.putString("Room", currentRoom);
+            if (getArguments() != null && getArguments().containsKey("Name")) {
+                b.putString("Name", getArguments().getString("Name"));
+            }
+
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.nav_host_home_fragment, BookingFragment.class, b)
+                    .addToBackStack(null)
+                    .commit();
         }
     }
 

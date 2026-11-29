@@ -31,4 +31,16 @@
     <string name="dashboard_waiting">Waiting Approval</string>
 
     <string name="timeselect_top_title" />
+
+    <string name="booking_submit">Submit</string>
+    <string name="booking_remark">Remark</string>
+    <string name="booking_title">Title</string>
+    <string name="booking_end_time">End Time</string>
+    <string name="booking_confirm_title">Submit Confirmation</string>
+    <string name="booking_confirm_message">Please verify your submission</string>
+    <string name="booking_submit_successful">Submit request successful</string>
+
+    <string name="error_notitle">Title cannot be empty</string>
+    <string name="error_invalidendtime">End time is not a 24-H time</string>
+    <string name="error_smallerendtime">Start time is later than end time</string>
 </resources>
