@@ -68,6 +68,13 @@ public class TimeSelectFragment extends Fragment {
             } else if (view.getId() == R.id.btn_s2) {
                 currentRoom = "S2";
             }
+            v.findViewById(R.id.btn_m1).setSelected(view.getId() == R.id.btn_m1);
+            v.findViewById(R.id.btn_m2).setSelected(view.getId() == R.id.btn_m2);
+            v.findViewById(R.id.btn_m3).setSelected(view.getId() == R.id.btn_m3);
+            v.findViewById(R.id.btn_m4).setSelected(view.getId() == R.id.btn_m4);
+            v.findViewById(R.id.btn_m5).setSelected(view.getId() == R.id.btn_m5);
+            v.findViewById(R.id.btn_s1).setSelected(view.getId() == R.id.btn_s1);
+            v.findViewById(R.id.btn_s2).setSelected(view.getId() == R.id.btn_s2);
             checkNext();
         };
         v.findViewById(R.id.btn_m1).setOnClickListener(buttonClicks);
@@ -150,6 +157,13 @@ public class TimeSelectFragment extends Fragment {
         });
     }
 
+    @Override
+    public void onViewStateRestored(@Nullable Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        currentTime = "";
+        currentRoom = "";
+    }
+
     public static class TimeAdapter extends BaseAdapter<String, TimeViewHolder> {
 
         private List<TimeSelectViewModel.BookingDayTime> _occupied;
@@ -171,6 +185,7 @@ public class TimeSelectFragment extends Fragment {
         @Override
         protected void setItemToViewHolder(TimeViewHolder holder, int position, String item) {
             holder.tvTitle.setText(item);
+            holder.tvTitle.setSelected(position == selectedPosition);
             if (_occupied.stream().anyMatch(bookingDayTime -> Objects.equals(bookingDayTime.time, item) && bookingDayTime.roomsOccupied.size() == 7)) {
                 TimeSelectFragment.setTextColor(holder.tvTitle, 2);
             } else if (_occupied.stream().anyMatch(bookingDayTime -> Objects.equals(bookingDayTime.time, item))) {

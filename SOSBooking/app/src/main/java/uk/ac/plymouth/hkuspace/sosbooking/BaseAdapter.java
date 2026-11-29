@@ -35,6 +35,8 @@ public abstract class BaseAdapter<T, U extends RecyclerView.ViewHolder> extends 
     protected abstract Function<View, U> viewHolderFactory();
     protected abstract void setItemToViewHolder(U holder, int position, T item);
 
+    protected int selectedPosition = -1;
+
     @NonNull
     @Override
     public U onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -56,6 +58,10 @@ public abstract class BaseAdapter<T, U extends RecyclerView.ViewHolder> extends 
             clickView.setOnClickListener(v -> {
                 //int position = viewHolder.getBindingAdapterPosition();
                 int position = viewHolder.getAdapterPosition();
+                int lastSelectedPosition = selectedPosition;
+                selectedPosition = position;
+                self.notifyItemChanged(lastSelectedPosition);
+                self.notifyItemChanged(position);
                 if (position != RecyclerView.NO_POSITION && listener != null) {
                     listener.onItemClick(self, items.get(position), position);
                 }

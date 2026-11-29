@@ -1,5 +1,6 @@
 package uk.ac.plymouth.hkuspace.sosbooking;
 
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.os.Bundle;
@@ -14,6 +15,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigationrail.NavigationRailView;
+
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.function.Function;
 
 public class DashboardFragment extends Fragment {
@@ -31,12 +38,46 @@ public class DashboardFragment extends Fragment {
     }
 
     @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+    }
+
+    @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
 
         SuggestionItemAdapter suggestionItemAdapter = new SuggestionItemAdapter();
         suggestionItemAdapter.setListener((adapter, item, position) -> {
+            if (position == 0) {
+                LocalDate today = LocalDate.now();
 
+                Bundle a = new Bundle();
+                if (getArguments() != null && getArguments().containsKey("Name")) {
+                    a.putString("Name", getArguments().getString("Name"));
+                }
+                Bundle b = new Bundle();
+                b.putString("Date", today.format(DateTimeFormatter.ISO_DATE));
+                if (getArguments() != null && getArguments().containsKey("Name")) {
+                    b.putString("Name", getArguments().getString("Name"));
+                }
+                final FragmentManager parentFragmentManager = getParentFragmentManager();
+                parentFragmentManager.beginTransaction()
+                        .setReorderingAllowed(true)
+                        .replace(R.id.nav_host_home_fragment, CalendarFragment.class, a)
+                        .replace(R.id.nav_host_home_fragment, TimeSelectFragment.class, b)
+                        .commit();
+
+                BottomNavigationView bottomView = getActivity().findViewById(R.id.bottom_navigation);
+                if (bottomView != null) {
+                    //bottomView.setSelectedItemId(R.id.CalendarFragment);
+                    bottomView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
+                }
+                NavigationRailView leftView = getActivity().findViewById(R.id.left_navigation);
+                if (leftView != null) {
+                    //leftView.setSelectedItemId(R.id.CalendarFragment);
+                    leftView.getMenu().findItem(R.id.CalendarFragment).setChecked(true);
+                }
+            }
         });
         ((RecyclerView)getView().findViewById(R.id.rv_suggestion)).setAdapter(suggestionItemAdapter);
         BookingItemAdapter upcomingItemAdapter = new BookingItemAdapter();
